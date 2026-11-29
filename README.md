@@ -7,6 +7,8 @@ terminal in Finder, VS Code, Cursor, or another app. If the folder is in a
 GitHub repository, you can also open the repository in your web browser. It
 is a Rex config module in Lua.
 
+![The cmd+o list in Rex, with VS Code, Open on GitHub, Finder and Settings](docs/picker.png)
+
 ## Use
 
 - Press `cmd+o` to choose an app from a list. The list shows your default app
