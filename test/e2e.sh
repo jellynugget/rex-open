@@ -45,11 +45,11 @@ EOF
 
 failed=0
 export SETTINGS_FILE="$tmp/settings.json"
-result=$(OPEN_LUA="$root/open.lua" "$rex_bin" do -b "$block" "$tmp/e2e.lua" --action open_dir)
+result=$(OPEN_LUA="$root/open.lua" "$rex_bin" "do" -b "$block" "$tmp/e2e.lua" --action open_dir)
 echo "open_dir: $result"
 if [[ $result == *'"opened":"/'* ]]; then echo "  ok   found the pane's folder"; else echo "  FAIL no folder"; failed=1; fi
 
-items=$(OPEN_LUA="$root/open.lua" REPO_DIR="$root" "$rex_bin" do -b "$block" "$tmp/e2e.lua" --action e2e_items)
+items=$(OPEN_LUA="$root/open.lua" REPO_DIR="$root" "$rex_bin" "do" -b "$block" "$tmp/e2e.lua" --action e2e_items)
 echo "list for $root: $items"
 origin=$(git -C "$root" remote get-url origin 2>/dev/null || true)
 if [[ $origin == *github.com* ]]; then
